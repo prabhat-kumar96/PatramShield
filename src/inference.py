@@ -127,11 +127,15 @@ class PatramInferenceClient:
 
     def _infer_transformers(self, image: Image.Image, prompt: str) -> VLMResponse:
         import torch
-        from transformers import AutoModelForVision2Seq, AutoProcessor
+        from transformers import AutoProcessor
+        try:
+            from transformers import AutoModelForImageTextToText as AutoVLMModel
+        except ImportError:
+            from transformers import AutoModelForVision2Seq as AutoVLMModel
 
         if self._hf_model is None:
             self._hf_processor = AutoProcessor.from_pretrained(self.model_id)
-            self._hf_model = AutoModelForVision2Seq.from_pretrained(
+            self._hf_model = AutoVLMModel.from_pretrained(
                 self.model_id, torch_dtype=torch.bfloat16, device_map="auto"
             )
         inputs = self._hf_processor(text=prompt, images=image, return_tensors="pt").to(
