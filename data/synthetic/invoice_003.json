@@ -1,0 +1,12 @@
+{
+  "invoice_number": "INV-2026-1003",
+  "gstin_seller": "27GOJPQ0082H4ZW",
+  "gstin_buyer": "29EJEIX0760B9ZV",
+  "subtotal": 150000.0,
+  "cgst": 13500.0,
+  "sgst": 13500.0,
+  "igst": 0.0,
+  "grand_total": 177000.0,
+  "po_number": "PO-2026-203",
+  "is_math_valid": true
+}
