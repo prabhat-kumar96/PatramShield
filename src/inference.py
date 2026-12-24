@@ -69,7 +69,7 @@ class PatramInferenceClient:
 
     def __init__(self, backend: Optional[str] = None, model_id: Optional[str] = None) -> None:
         self.backend = (backend or os.getenv("INFERENCE_BACKEND", "mock")).lower()
-        self.model_id = model_id or os.getenv("PATRAM_MODEL_ID", "bharatgen/patram-1.5-7b")
+        self.model_id = model_id or os.getenv("PATRAM_MODEL_ID", "bharatgenai/Patram1.5-7B")
         self.vllm_url = os.getenv("VLLM_API_URL", "http://localhost:8000/v1")
         self._hf_model = None
         self._hf_processor = None
@@ -134,9 +134,9 @@ class PatramInferenceClient:
             from transformers import AutoModelForVision2Seq as AutoVLMModel
 
         if self._hf_model is None:
-            self._hf_processor = AutoProcessor.from_pretrained(self.model_id)
+            self._hf_processor = AutoProcessor.from_pretrained(self.model_id, trust_remote_code=True)
             self._hf_model = AutoVLMModel.from_pretrained(
-                self.model_id, torch_dtype=torch.bfloat16, device_map="auto"
+                self.model_id, torch_dtype=torch.bfloat16, device_map="auto", trust_remote_code=True
             )
         inputs = self._hf_processor(text=prompt, images=image, return_tensors="pt").to(
             self._hf_model.device
